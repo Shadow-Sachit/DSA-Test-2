@@ -1,0 +1,96 @@
+DSA Assessment — Test 2
+Section A: Dry Run Answers
+Name: _______________________ Date: _______________
+
+===========================================================
+Q1. Linear Search Trace
+Array = {14, 52, 7, 38, 21, 63, 45}
+Target = 63
+===========================================================
+
+Step | Index | Value Checked | Match? (Yes/No)
+-----|-------|---------------|----------------
+  1  |   0   |      14       |      No
+  2  |   1   |      52       |      No
+  3  |   2   |       7       |      No
+  4  |   3   |      38       |      No
+  5  |   4   |      21       |      No
+  6  |   5   |      63       |      Yes ✓
+
+Q1a. Found at index = 5
+
+Q1b. Total steps taken = 6
+
+Q1c. Case Type: Average Case
+     Explanation: The target 63 is found near the end of the array (index 5 out
+     of 7 elements), not at the very first or very last position, making this
+     an Average Case — O(n) time complexity.
+
+===========================================================
+Q2. Binary Search Trace
+Array = {6, 14, 23, 39, 47, 55, 72}   (sorted, indices 0–6)
+Target = 23
+Formula: Mid = (Left + Right) / 2
+===========================================================
+
+Step | Left | Right | Mid | Value at Mid | Decision
+-----|------|-------|-----|--------------|------------------------------
+  1  |  0   |   6   |  3  |     39       | 23 < 39 → Search Left half
+  2  |  0   |   2   |  1  |     14       | 23 > 14 → Search Right half
+  3  |  2   |   2   |  2  |     23       | 23 == 23 → FOUND ✓
+
+Q2a. Found at index = 2
+
+Q2b. Total steps for Binary Search = 3
+
+Q2c. Total steps if Linear Search was used instead = 3
+     (Linear Search checks index 0 → 6, index 1 → 14, index 2 → 23 — found in 3 steps)
+
+Q2d. Binary Search is faster for large sorted arrays because it halves the
+     search space each step (O(log n)), whereas Linear Search checks every
+     element one by one (O(n)).
+     Note: For this particular case both took 3 steps, but Binary Search's
+     advantage grows significantly as array size increases.
+
+===========================================================
+Q3. Bubble Sort Trace
+Array = {38, 15, 42, 6, 29}
+===========================================================
+
+--- Pass 1 ---
+
+Step | Elements Compared | Swap? (Yes/No) | Array After Step
+-----|-------------------|----------------|----------------------
+  1  |   38 and 15       |      Yes       | {15, 38, 42,  6, 29}
+  2  |   38 and 42       |      No        | {15, 38, 42,  6, 29}
+  3  |   42 and  6       |      Yes       | {15, 38,  6, 42, 29}
+  4  |   42 and 29       |      Yes       | {15, 38,  6, 29, 42}
+
+Which element settled at the END after Pass 1? = 42
+(Largest element bubbled to its correct final position)
+
+--- Pass 2 ---  (last element 42 is now ignored)
+
+Step | Elements Compared | Swap? (Yes/No) | Array After Step
+-----|-------------------|----------------|----------------------
+  1  |   15 and 38       |      No        | {15, 38,  6, 29, 42}
+  2  |   38 and  6       |      Yes       | {15,  6, 38, 29, 42}
+  3  |   38 and 29       |      Yes       | {15,  6, 29, 38, 42}
+
+Which element settled after Pass 2? = 38
+(Second largest element settled into its correct position)
+
+-----------------------------------------------------------
+Bonus Thinking Question (No marks):
+If the array was already sorted {6, 15, 29, 38, 42} — how many swaps would
+Bubble Sort do?
+
+Answer: 0 swaps.
+Reason: In every comparison, the left element is already smaller than or equal
+to the right element, so no swaps are ever needed. However, standard Bubble
+Sort would still make all the comparisons unless an optimised version with an
+"early exit" flag (swapped = false) is used — in which case it would exit
+after Pass 1 with 0 swaps and O(n) time.
+===========================================================
+End of Section A
+===========================================================
